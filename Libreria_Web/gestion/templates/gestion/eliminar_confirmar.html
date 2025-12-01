@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger shadow p-4">
+            <h2 class="card-title text-danger">Confirmar Eliminación</h2>
+            <p class="lead">¿Estás seguro de que deseas eliminar a **"{{ object }}"**?</p>
+            <div class="alert alert-warning">
+                Esta acción es **irreversible**.
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="{% url 'lista_libros' %}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-danger">Sí, Eliminar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock content %}

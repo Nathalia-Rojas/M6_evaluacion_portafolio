@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Iniciar Sesión</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+            <p style="color: red;">Usuario o contraseña incorrectos. Intente de nuevo.</p>
+        {% endif %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit">Ingresar</button>
+    </form>
+    
+    <p>
+        Para la demostración, el registro de usuarios se realiza a través del
+        <a href="{% url 'admin:index' %}">Módulo de Administración</a>.
+    </p>
+
+{% endblock content %}
