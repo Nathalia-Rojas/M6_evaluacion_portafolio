@@ -1,22 +1,50 @@
-📚 Sistema de Gestión Web para Librería Online (Portafolio Django)Este repositorio contiene la implementación completa de una aplicación web para la gestión de un catálogo de libros y autores, desarrollada utilizando el framework Django bajo el lenguaje Python.El proyecto demuestra el dominio en el patrón MTV (Model-Template-View), el uso del ORM, la implementación de formularios, y la configuración de sistemas de autenticación y autorización.1. Requerimientos Funcionales Cubiertos ✅RequerimientoDescripción de la ImplementaciónArchivos ClaveDescripción de DjangoSe incluye un análisis de las características clave de Django (MTV, "Baterías Incluidas", Seguridad) en este mismo documento.README.mdHerramientas AdministrativasEl proyecto se configuró usando django-admin startproject y python manage.py startapp gestion.manage.py, settings.pyTemplates y Contenido DinámicoSe diseñó la vista ListaLibrosView y el template lista_libros.html para mostrar dinámicamente datos del catálogo desde la base de datos (ORM).views.py, lista_libros.htmlImplementación de FormulariosSe utilizaron ModelForms (AutorForm, LibroForm) y vistas basadas en clases (CreateView, UpdateView) para la captura, validación y almacenamiento seguro de datos (CRUD).forms.py, form_autor.htmlAutenticación y AutorizaciónSe configuraron las rutas y se utilizó el LoginRequiredMixin en todas las vistas de gestión (CRUD) para restringir el acceso solo a usuarios autenticados.views.py, settings.py, base.htmlMódulo de AdministraciónSe configuró el admin.py para permitir la gestión de usuarios, roles, Autores y Libros directamente desde el panel administrativo de Django.admin.py2. Características Fundamentales de Django (Análisis Teórico)Django se adhiere al principio DRY (Don't Repeat Yourself) y utiliza una arquitectura MTV (Model-Template-View), lo que lo hace ideal para el desarrollo rápido y escalable de aplicaciones empresariales.🔹 Módulos Principales ("Baterías Incluidas")ORM (Object-Relational Mapper): Permite interactuar con la base de datos (SQLite, PostgreSQL, MySQL) utilizando objetos Python en lugar de escribir consultas SQL directas.Sistema de Autenticación y Autorización: Proporciona un sistema completo y seguro para la gestión de usuarios, login, logout y permisos, utilizado en este proyecto.Admin Site: Genera automáticamente una interfaz de gestión profesional para los modelos registrados (Requisito 6).🔹 Enfoque en la SeguridadDjango previene automáticamente vulnerabilidades críticas comunes en aplicaciones web, como la Inyección SQL (gracias al ORM) y los ataques CSRF (Cross-Site Request Forgery), utilizando el token {% csrf_token %} en todos los formularios POST.3. Estructura del Proyecto y Archivos ClavePlaintextLibreria_Web/
-├── manage.py
-├── Libreria_Web/
-│   ├── settings.py           # Configuración global, INSTALLED_APPS, URLs de Auth.
-│   └── urls.py               # Enrutamiento principal (apunta a la app 'gestion').
-├── gestion/
-│   ├── models.py             # Definición de Autor y Libro (ORM).
-│   ├── views.py              # Lógica de negocio (Vistas basadas en clases CRUD y LoginRequiredMixin).
-│   ├── forms.py              # Definición de ModelForms para la captura de datos.
-│   ├── urls.py               # Rutas específicas para CRUD de Libros/Autores.
-│   └── templates/gestion/    # Plantillas específicas de la app.
-└── templates/                # Plantillas compartidas (base.html y login.html).
-    └── base.html             # Layout principal con Bootstrap y control de sesión.
-4. Instrucciones de Ejecución y DespliegueSigue estos pasos en tu entorno virtual para poner en marcha la aplicación:Instalar Dependencias:Bashpip install django django-widget-tweaks
-Preparar la Base de Datos:Bash# Crea los archivos de migración
-python manage.py makemigrations gestion
-# Aplica las migraciones (crea las tablas en db.sqlite3)
-python manage.py migrate
-Crear Superusuario:Bash# Necesario para acceder al /admin/ y registrar datos
-python manage.py createsuperuser
-Ejecutar el Servidor:Bashpython manage.py runserver
-Acceso y Prueba:Catálogo (Acceso Público): http://127.0.0.1:8000/Admin/Login (Acceso Restringido): http://127.0.0.1:8000/admin/Registro/Edición CRUD: Accesible desde la barra de navegación después de iniciar sesión.<div align="center">Realizado por: [Tu Nombre Completo]</div>
+📚 Sistema de Gestión Web para Librería Online (Portafolio Django)
+Este proyecto es la evidencia técnica del dominio en el desarrollo de aplicaciones web con el framework Django, siguiendo la arquitectura MTV (Model-Template-View) y utilizando las mejores prácticas de seguridad y desarrollo ágil.
+
+🌟 Resumen del Proyecto
+Implementación de un sistema CRUD (Crear, Leer, Actualizar, Eliminar) para la gestión interna de un catálogo de Libros y Autores. La aplicación demuestra control sobre:
+
+Modelado de Datos: Uso del ORM de Django.
+
+Seguridad: Autenticación y Autorización por usuario.
+
+Experiencia de Usuario: Interfaz responsiva con Bootstrap.
+
+📚 Sistema de Gestión Web para Librería Online (Portafolio Django)
+Este proyecto es la evidencia técnica del dominio en el desarrollo de aplicaciones web con el framework Django, siguiendo la arquitectura MTV (Model-Template-View) y utilizando las mejores prácticas de seguridad y desarrollo ágil.
+
+🌟 Resumen del Proyecto
+Implementación de un sistema CRUD (Crear, Leer, Actualizar, Eliminar) para la gestión interna de un catálogo de Libros y Autores. La aplicación demuestra control sobre:
+
+Modelado de Datos: Uso del ORM de Django.
+
+Seguridad: Autenticación y Autorización por usuario.
+
+Experiencia de Usuario: Interfaz responsiva con Bootstrap.
+
+⚙️ Características Técnicas de Django
+Django es un framework "con baterías incluidas" que prioriza la eficiencia y la seguridad.
+
+1. Patrón de Arquitectura
+Modelo (M): La capa de datos. Utiliza el ORM para interactuar con la DB (models.py).
+
+Vista (V): La capa de lógica de negocio. Define qué datos mostrar (views.py).
+
+Template (T): La capa de presentación. Utiliza el lenguaje de plantillas de Django (.html).
+
+2. Seguridad y Optimización
+Prevención de Ataques: Protección automática contra Inyección SQL (vía ORM) y CSRF (utilizando {% csrf_token %}).
+
+Desarrollo Rápido: Uso de Vistas Genéricas Basadas en Clases (CBV) para reducir el código repetitivo en las operaciones CRUD.
+
+🛠️ Guía de Instalación y Ejecución
+Sigue estos pasos en tu terminal para poner en marcha la aplicación localmente:
+
+1. Clonar el Repositorio
+2. Instalar las Dependencias
+3. Ejecutar la Aplicación
+
+🌟 Resumen del Proyecto
+Implementación de un sistema CRUD (Crear, Leer, Actualizar, Eliminar) para la gestión interna de un catálogo de Libros y Autores. La aplicación demuestra control sobre:
+
+Modelado de Datos: Uso del ORM de Django.
